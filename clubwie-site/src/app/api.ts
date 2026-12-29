@@ -19,7 +19,7 @@ export interface Member {
 }
 
 export function errorText(err: any): string {
-  if (err?.status === 0) return 'Cannot reach the server. Make sure the backend is running on localhost:8080.';
+  if (err?.status === 0) return 'Cannot reach the server. Please check your connection and try again.';
   if (err?.status === 401) {
     return err?.error?.error
       || (sessionStorage.getItem('wie_auth_kind') === 'google'

@@ -86,11 +86,17 @@ Until configured, the Google buttons show a setup notice and email/password logi
 Google sign-in verifies the ID token on the server and grants `ROLE_MEMBER` only; admin access
 remains email/password on port 4202.
 
-## Deployment notes
+## Deployment on Render
 
-- Update `src/app/config.ts` in both Angular apps with the deployed backend and companion app URLs.
-- Set `CORS_ORIGINS`, `DB_URL`, `DB_USER`, `DB_PASSWORD`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, and
-  `GOOGLE_CLIENT_ID` in the backend environment; never commit real credentials.
-- Publish directories: `clubwie-site/dist/clubwie-site/browser` and
-  `clubwie-admin/dist/clubwie-admin/browser`.
+Render has no native Java runtime, so the backend includes `clubwie-backend/Dockerfile`
+(multi-stage Maven + Java 17 build). Create a Render Postgres database, a Docker Web Service
+with Root Directory `clubwie-backend`, and two Static Sites with Root Directory `clubwie-site`
+and `clubwie-admin` (publish `dist/clubwie-site/browser` and `dist/clubwie-admin/browser`,
+plus a `/*` → `/index.html` rewrite for Angular routing).
+
+- `server.port=${PORT:8080}` makes the backend bind to Render's `PORT` automatically.
+- Set `DB_URL`, `DB_USER`, `DB_PASSWORD`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CORS_ORIGINS`, and
+  optionally `GOOGLE_CLIENT_ID` in the backend environment; never commit real credentials.
+- Update `src/app/config.ts` in both Angular apps with the deployed backend and community URLs,
+  then push so Render rebuilds both static sites.
 - More details: `FRONTEND_README.md` and `clubwie-backend/BACKEND_README.md`.

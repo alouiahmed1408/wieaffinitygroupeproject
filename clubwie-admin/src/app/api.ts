@@ -9,7 +9,7 @@ export interface Actuality { id?: number; title: string; content?: string; image
 export interface ActualityComment { id: number; authorName: string; content: string; createdAt: string; }
 
 export function errorText(err: any): string {
-  if (err?.status === 0) return 'Cannot reach the server. Make sure the backend is running on localhost:8080.';
+  if (err?.status === 0) return 'Cannot reach the server. Please check your connection and try again.';
   if (err?.status === 401) return 'Invalid admin credentials.';
   if (err?.status === 403) return 'Access denied.';
   return err?.error?.error ?? err?.error?.message ?? 'Something went wrong.';
